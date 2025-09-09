@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Employee Information task-145</h1>
+    <div id="employeelist"></div>
+    <h1>List of Products from Api Task-146</h1>
+   <p id="demo">Fetch a file to change this text.</p>
+   <h1>Sort by Age Task-147</h1>
+   <h1>Filter by Grade Task-148</h1>
+   <h1>Find by Name Task-149</h1>
+   <h1>151</h1>
+ <div id="displayArea"></div>
+ <h1>Task 152</h1>
+ <h1>Task 153</h1>
+ <h1>Search Objects</h1>
+    <input type="text" id="searchInput" placeholder="Search by name or category...">
+    <div id="results"></div>
+    <h1>Task 156</h1>
+     <h1>My Objects</h1>
+    <div id="objectList">
+       
+    </div>
+
+    <input type="text" id="objectNameInput" placeholder="Enter object name">
+    <button id="addObjectButton">Add Object</button>
+    <h1>Task 157</h1>
+    <h1>Highest Priced Product</h1>
+        <div id="highestPriceProduct"></div>
+    <script>
+        //Task 145
+        let employees=[
+            {name:"Johan",age:24,position:"SOFTWARE DEVELOPER"},
+             {name:"Rohan",age:25,position:"UI/UX DESIGNER"},
+              {name:"Arav",age:26,position:"FULL STACK DEVELOPER"},
+               {name:"Arvi",age:23,position:"DESIGNER"},
+
+        ];
+        console.log(employees);
+        //Task 146
+        getText("mini p2.html");
+
+async function getText(file) {
+  let myObject = await fetch(file);
+  let myText = await myObject.text();
+  document.getElementById("demo").innerHTML = myText;
+}
+//Task 147
+let students = [
+{ name: "Alice", age: 22, grade: "A" },
+{ name: "Bob", age: 24, grade: "B" },
+{ name: "Charlie", age: 21, grade: "A" },
+{ name: "Tom", age: 25, grade: "B" },
+{ name: "Adam", age: 24, grade: "A" },
+{ name: "Eve", age: 24, grade: " C" },
+{ name: "Janeeyre", age: 23, grade: "A" },
+{ name: "John", age: 23, grade: "A" }
+];
+students.sort((a, b) => a.age - b.age); 
+console.log(students);
+//Task 148
+let topstudents=students.filter(student=>student.grade==="A");
+console.log(topstudents);
+//Task 149
+let Tom = students.find(student => student.name === "Tom"); 
+console.log(Tom);
+//Task 150
+const users = [
+  { id: 1, name: 'Alice', age: 30 },
+  { id: 2, name: 'Bob', age: 24 },
+  { id: 3, name: 'Charlie', age: 35 }
+];
+const names = users.map(user => user.name);
+
+console.log(names);
+//Task 151
+const users1 = [
+            { id: 1, name: "Alice", age: 30 },
+            { id: 2, name: "Bob", age: 25 },
+            { id: 3, name: "Charlie", age: 35 }
+        ];
+
+        let userss = [
+            { id: 1, name: 'Alice', age: 30 },
+            { id: 2, name: 'Bob', age: 24 },
+            { id: 3, name: 'Charlie', age: 35 }
+        ];
+
+        function updateUserAge(userId, newAge) {
+            const index = userss.findIndex(user => user.id === userId);
+
+            if (index !== -1) {
+                userss[index].age = newAge;
+                updateDisplay(); // Call function to update HTML
+            } else {
+                console.log(`User with ID ${userId} not found.`);
+            }
+        }
+
+        function updateDisplay() {
+            const displayArea = document.getElementById('displayArea');
+            displayArea.innerHTML = ''; // Clear previous content
+
+            userss.forEach(user => {
+                const p = document.createElement('p');
+                p.textContent = `ID: ${user.id}, Name: ${user.name}, Age: ${user.age}`;
+                displayArea.appendChild(p);
+            });
+        }
+
+        // Initial display
+        updateDisplay();
+
+        // Modify an object and update the display
+        updateUserAge(2, 25);
+        //Task 152
+        const data1 = [
+  { id: 1, status: 'active' },
+  { id: 2, status: 'inactive' },
+  { id: 3, status: 'active' },
+  { id: 4, status: 'pending' },
+];
+
+let activeCount = 0;
+for (const item of data1) {
+  if (item.status === 'active') {
+    activeCount++;
+  }
+}
+console.log(activeCount); // Output: 2
+//Task 153
+// script.js
+const data = [
+    { id: 1, name: 'Laptop', category: 'Electronics', price: 1200 },
+    { id: 2, name: 'Smartphone', category: 'Electronics', price: 800 },
+    { id: 3, name: 'Desk Chair', category: 'Furniture', price: 150 },
+    { id: 4, name: 'Coffee Maker', category: 'Appliances', price: 75 },
+    { id: 5, name: 'Headphones', category: 'Electronics', price: 100 }
+];
+
+const searchInput = document.getElementById('searchInput');
+const resultsDiv = document.getElementById('results');
+
+function performSearch() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const filteredResults = data.filter(item => 
+        item.name.toLowerCase().includes(searchTerm) || 
+        item.category.toLowerCase().includes(searchTerm)
+    );
+    displayResults(filteredResults);
+}
+
+function displayResults(results) {
+    resultsDiv.innerHTML = ''; // Clear previous results
+    if (results.length === 0) {
+        resultsDiv.innerHTML = '<p>No matching objects found.</p>';
+        return;
+    }
+    results.forEach(item => {
+        const p = document.createElement('p');
+        p.textContent = `ID: ${item.id}, Name: ${item.name}, Category: ${item.category}, Price: $${item.price}`;
+        resultsDiv.appendChild(p);
+    });
+}
+
+// Attach the search function to the input event
+searchInput.addEventListener('input', performSearch);
+
+// Initial display of all items
+document.addEventListener('DOMContentLoaded', () => {
+    displayResults(data);
+});
+//Task 154
+const data2 = [
+    { name: 'Alice', city: 'New York' },
+    { name: 'Bob', city: 'London' },
+    { name: 'Charlie', city: 'New York' },
+    { name: 'David', city: 'Paris' }
+];
+
+const groupedByCity = Object.groupBy(data2, item => item.city);
+
+console.log(groupedByCity);
+//Task 155
+const myArray = [
+  { id: 1, name: 'Apple' },
+  { id: 2, name: 'Banana' },
+  { id: 3, name: 'Orange' },
+  { id: 4, name: 'Grape' }
+];
+
+const idToRemove = 3;
+const newArray = myArray.filter(obj => obj.id !== idToRemove);
+
+console.log(newArray);
+//Task 156
+
+let myObjects = [];
+
+
+const objectListDiv = document.getElementById('objectList');
+const objectNameInput = document.getElementById('objectNameInput');
+const addObjectButton = document.getElementById('addObjectButton');
+
+
+function renderObjects() {
+    objectListDiv.innerHTML = '';
+    myObjects.forEach((obj, index) => {
+        const p = document.createElement('p');
+        p.textContent = `Object ${index + 1}: ${obj.name}`;
+        objectListDiv.appendChild(p);
+    });
+}
+addObjectButton.addEventListener('click', () => {
+    const newObjectName = objectNameInput.value.trim(); 
+    if (newObjectName) {
+        const newObject = {
+            id: Date.now(), 
+            name: newObjectName
+        };
+        myObjects.push(newObject);
+
+        objectNameInput.value = '';
+
+        renderObjects();
+    } else {
+        alert('Please enter an object name.');
+    }
+});
+renderObjects();
+//Task 157
+    const products = [
+        { name: "Laptop", price: 1200 },
+        { name: "Mouse", price: 25 },
+        { name: "Keyboard", price: 75 },
+        { name: "Monitor", price: 300 },
+        { name: "Webcam", price: 50 }
+    ];
+
+    function findHighestPricedProduct(productsArray) {
+        if (productsArray.length === 0) {
+            return null; // Handle empty array case
+        }
+
+        let highestPriceProduct = productsArray[0];
+
+        for (let i = 1; i < productsArray.length; i++) {
+            if (productsArray[i].price > highestPriceProduct.price) {
+                highestPriceProduct = productsArray[i];
+            }
+        }
+        return highestPriceProduct;
+    }
+
+    const highestProduct = findHighestPricedProduct(products);
+
+    const displayDiv = document.getElementById("highestPriceProduct");
+
+    if (highestProduct) {
+        displayDiv.innerHTML = `
+            <h2>Product Name: ${highestProduct.name}</h2>
+            <p>Price: $${highestProduct.price}</p>
+        `;
+    } else {
+        displayDiv.innerHTML = "<p>No products found.</p>";
+    }
+    </script>
+</body>
+</html>

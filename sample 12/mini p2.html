@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Order Management</title>
+     <style>
+        body { 
+            font-family: sans-serif; 
+            margin: 20px; 
+        }
+        input, button {
+             margin-bottom: 10px;
+              padding: 8px; }
+        #output {
+             border: 1px solid #ccc; 
+             padding: 10px; 
+             min-height: 100px; 
+            }
+    </style>
+</head>
+<body>
+    <h1>MINI PROJECT 2</h1>
+    <h1>Order Management System</h1>
+
+    <h2>Add New Order</h2>
+    <input type="text" id="orderIdInput" placeholder="Order ID">
+    <input type="text" id="customerNameInput" placeholder="Customer Name">
+    <input type="text" id="orderedItemsInput" placeholder="Ordered Items (comma-separated)">
+    <input type="number" id="totalAmountInput" placeholder="Total Amount">
+    <button onclick="addOrder()">Add Order</button>
+
+    <h2>Retrieve Specific Order</h2>
+    <input type="text" id="searchOrderInput" placeholder="Order ID or Customer Name">
+    <button onclick="retrieveOrder()">Search Order</button>
+
+    <h2>Filter Orders by Customer</h2>
+    <input type="text" id="filterCustomerInput" placeholder="Customer Name">
+    <button onclick="filterOrdersByCustomer()">Filter Orders</button>
+
+    <h2>Total Revenue</h2>
+    <button onclick="calculateTotalRevenue()">Calculate Total Revenue</button>
+
+    <h2>Output</h2>
+    <pre id="output"></pre>
+    <script>
+        //Store order details
+        let customers=[
+            {id:1,name:"Ahilan",items:["cake","sweets"],totalamount:[100+100-200]},
+            {id:2,name:"Johan",items:["cake","sweets"],totalamount:[300+100-400]},
+            {id:3,name:"Nila",items:["cake","sweets"],totalamount:[400+100-500]}
+        ];
+        //search order by Id
+        let customer=customers.find(p=>p.id===1);
+        console.log("customer orders:",customer);
+          let orders = []; // Array to store order objects
+
+        function addOrder() {
+            const orderId = document.getElementById('orderIdInput').value;
+            const customerName = document.getElementById('customerNameInput').value;
+            const orderedItems = document.getElementById('orderedItemsInput').value.split(',').map(item => item.trim());
+            const totalAmount = parseFloat(document.getElementById('totalAmountInput').value);
+
+            if (orderId && customerName && orderedItems.length > 0 && !isNaN(totalAmount)) {
+                orders.push({
+                    orderId: orderId,
+                    customerName: customerName,
+                    orderedItems: orderedItems,
+                    totalAmount: totalAmount
+                });
+                displayOutput("Order added successfully!");
+                clearInputs();
+            } else {
+                displayOutput("Please fill in all order details correctly.");
+            }
+        }
+
+        function retrieveOrder() {
+            const searchTerm = document.getElementById('searchOrderInput').value.toLowerCase();
+            const foundOrder = orders.find(order => 
+                order.orderId.toLowerCase() === searchTerm || 
+                order.customerName.toLowerCase() === searchTerm
+            );
+
+            if (foundOrder) {
+                displayOutput("Found Order:\n" + JSON.stringify(foundOrder, null, 2));
+            } else {
+                displayOutput("Order not found.");
+            }
+        }
+
+        function calculateTotalRevenue() {
+            const totalRevenue = orders.reduce((sum, order) => sum + order.totalAmount, 0);
+            displayOutput(`Total Revenue: $${totalRevenue.toFixed(2)}`);
+        }
+
+        function filterOrdersByCustomer() {
+            const customerName = document.getElementById('filterCustomerInput').value.toLowerCase();
+            const customerOrders = orders.filter(order => 
+                order.customerName.toLowerCase() === customerName
+            );
+
+            if (customerOrders.length > 0) {
+                displayOutput("Orders for " + customerName + ":\n" + JSON.stringify(customerOrders, null, 2));
+            } else {
+                displayOutput("No orders found for this customer.");
+            }
+        }
+
+        function displayOutput(message) {
+            document.getElementById('output').textContent = message;
+        }
+
+        function clearInputs() {
+            document.getElementById('orderIdInput').value = '';
+            document.getElementById('customerNameInput').value = '';
+            document.getElementById('orderedItemsInput').value = '';
+            document.getElementById('totalAmountInput').value = '';
+            document.getElementById('searchOrderInput').value = '';
+            document.getElementById('filterCustomerInput').value = '';
+        }
+    </script>
+</body>
+</html>

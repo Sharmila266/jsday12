@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+</head>
+<body>
+    <h1>Library Management System</h1>
+
+    <h2>Add New Book</h2>
+    <form id="addBookForm">
+        <label for="bookId">Book ID:</label>
+        <input type="text" id="bookId" required><br><br>
+        <label for="title">Title:</label>
+        <input type="text" id="title" required><br><br>
+        <label for="author">Author:</label>
+        <input type="text" id="author" required><br><br>
+        <label for="genre">Genre:</label>
+        <input type="text" id="genre" required><br><br>
+        <button type="submit">Add Book</button>
+    </form>
+
+    <h2>Search Books</h2>
+    <input type="text" id="searchQuery" placeholder="Search by title, author, or genre">
+    <button onclick="searchBooks()">Search</button>
+    <div id="searchResults"></div>
+
+    <h2>Manage Borrowed Books</h2>
+    <label for="borrowBookId">Book ID to Borrow/Return:</label>
+    <input type="text" id="borrowBookId">
+    <label for="borrowerName">Borrower Name (for borrowing):</label>
+    <input type="text" id="borrowerName">
+    <button onclick="borrowBook()">Borrow Book</button>
+    <button onclick="returnBook()">Return Book</button>
+
+    <h2>Available Books</h2>
+    <ul id="availableBooksList"></ul>
+    <script>
+       let library = []; 
+
+
+function Book(id, title, author, genre) {
+    this.id = id;
+    this.title = title;
+    this.author = author;
+    this.genre = genre;
+    this.isAvailable = true;
+    this.borrower = null;
+}
+
+document.getElementById('addBookForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const id = document.getElementById('bookId').value;
+    const title = document.getElementById('title').value;
+    const author = document.getElementById('author').value;
+    const genre = document.getElementById('genre').value;
+
+    const newBook = new Book(id, title, author, genre);
+    library.push(newBook);
+    alert('Book added successfully!');
+    displayAvailableBooks(); 
+    this.reset(); 
+});
+
+
+function searchBooks() {
+    const query = document.getElementById('searchQuery').value.toLowerCase();
+    const resultsDiv = document.getElementById('searchResults');
+    resultsDiv.innerHTML = '';
+
+    const foundBooks = library.filter(book =>
+        book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query) ||
+        book.genre.toLowerCase().includes(query)
+    );
+
+    if (foundBooks.length > 0) {
+        foundBooks.forEach(book => {
+            const p = document.createElement('p');
+            p.textContent = `ID: ${book.id}, Title: ${book.title}, Author: ${book.author}, Genre: ${book.genre}, Status: ${book.isAvailable ? 'Available' : 'Borrowed by ' + book.borrower}`;
+            resultsDiv.appendChild(p);
+        });
+    } else {
+        resultsDiv.textContent = 'No books found matching your query.';
+    }
+}
+
+
+function borrowBook() {
+    const bookId = document.getElementById('borrowBookId').value;
+    const borrowerName = document.getElementById('borrowerName').value;
+    const book = library.find(b => b.id === bookId);
+
+    if (book) {
+        if (book.isAvailable) {
+            book.isAvailable = false;
+            book.borrower = borrowerName;
+            alert(`${book.title} borrowed by ${borrowerName}.`);
+            displayAvailableBooks(); 
+        } else {
+            alert(`${book.title} is already borrowed by ${book.borrower}.`);
+        }
+    } else {
+        alert('Book not found.');
+    }
+}
+
+function returnBook() {
+    const bookId = document.getElementById('borrowBookId').value;
+    const book = library.find(b => b.id === bookId);
+
+    if (book) {
+        if (!book.isAvailable) {
+            book.isAvailable = true;
+            book.borrower = null;
+            alert(`${book.title} returned successfully.`);
+            displayAvailableBooks(); 
+        } else {
+            alert(`${book.title} is already available.`);
+        }
+    } else {
+        alert('Book not found.');
+    }
+}
+function displayAvailableBooks() {
+    const availableList = document.getElementById('availableBooksList');
+    availableList.innerHTML = '';
+
+    const availableBooks = library.filter(book => book.isAvailable);
+
+    if (availableBooks.length > 0) {
+        availableBooks.forEach(book => {
+            const li = document.createElement('li');
+            li.textContent = `ID: ${book.id}, Title: ${book.title}, Author: ${book.author}, Genre: ${book.genre}`;
+            availableList.appendChild(li);
+        });
+    } else {
+        availableList.textContent = 'No books currently available.';
+    }
+}
+displayAvailableBooks();
+    </script>
+</body>
+</html>
